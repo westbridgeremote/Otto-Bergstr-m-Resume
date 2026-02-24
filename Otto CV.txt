@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otto Bergström - Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #2c3e50;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header-accent {
+            height: 8px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 50%, #1e3a8a 100%);
+        }
+
+        .header {
+            background: #fafbfc;
+            padding: 40px 50px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .photo-container {
+            flex-shrink: 0;
+        }
+
+        .photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .title {
+            font-size: 18px;
+            color: #4b5563;
+            font-weight: 400;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-item::before {
+            content: "•";
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .contact-item:first-child::before {
+            content: none;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 0;
+        }
+
+        .left-column {
+            padding: 40px 50px;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .right-column {
+            padding: 40px 30px;
+            background: #f9fafb;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3b82f6;
+            display: inline-block;
+        }
+
+        .profile-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #4b5563;
+            text-align: justify;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+        }
+
+        .job-header {
+            margin-bottom: 8px;
+        }
+
+        .job-title {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .job-meta {
+            font-size: 13px;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .job-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4b5563;
+            padding-left: 15px;
+        }
+
+        .job-description li {
+            margin-bottom: 6px;
+            position: relative;
+            list-style: none;
+        }
+
+        .job-description li::before {
+            content: "›";
+            position: absolute;
+            left: -15px;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+        }
+
+        .degree {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .school {
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .specialization {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .skill-category {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .competency-list {
+            list-style: none;
+        }
+
+        .competency-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            color: #4b5563;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .competency-list li:last-child {
+            border-bottom: none;
+        }
+
+        .competency-list li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #3b82f6;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .highlight-title {
+            font-weight: 600;
+            color: #1e3a8a;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .highlight-text {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .left-column {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="resume-container">
+        <div class="header-accent"></div>
+
+        <header class="header">
+            <div class="photo-container">
+                <img src="/mnt/kimi/upload/Otto Photo.png" alt="Otto Bergström" class="photo">
+            </div>
+            <div class="header-content">
+                <h1 class="name">Otto Bergström</h1>
+                <p class="title">Christian Content Strategist | SEO & AI Specialist</p>
+                <div class="contact-info">
+                    <span class="contact-item">Northern Cape, South Africa (Remote Ready)</span>
+                    <span class="contact-item">+27 (0) 72 466 1900</span>
+                    <span class="contact-item">cassaon@gmail.com</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="section">
+                    <h2 class="section-title">Professional Profile</h2>
+                    <p class="profile-text">
+                        A devout Christian professional and SEO specialist with 15+ years of experience in digital strategy and high-impact content creation. Combining a background in Biblical Archaeology with advanced research, I specialise in creating Christ-centred resources that are both theologically deep and technically optimised. Expert at bridging historical context with modern faith to drive engagement for evangelical audiences and global ministries.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Professional Experience</h2>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Senior SEO & Digital Content Strategist</div>
+                            <div class="job-meta">Remote | 2012 – Present</div>
+                        </div>
+                        <ul class="job-description">
+                            <li>Direct large-scale digital content strategies, leveraging technical tools to streamline research and enhance content quality for high-traffic platforms</li>
+                            <li>Utilise Google Analytics 4 and Search Console to monitor performance, analyze user behavior, and adjust SEO tactics for maximum reach and retention</li>
+                            <li>Manage end-to-end WordPress production, from keyword ideation and semantic SEO to final publishing and schema markup optimisation</li>
+                            <li>Implement technical SEO audits, site speed optimisation, and mobile-first indexing strategies</li>
+                            <li>Develop AI-assisted content workflows using Gemini and ChatGPT for research synthesis and metadata generation</li>
+                            <li><strong>Pivot Focus:</strong> Transitioning from technical commercial SEO to dedicated faith-based and educational content creation</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Independent Consultant</div>
+                            <div class="job-meta">South & West Africa | 1999 – 2012</div>
+                        </div>
+                        <ul class="job-description">
+                            <li>Conducted sociocultural assessments and community negotiations, applying rigorous analytical frameworks to complex historical and cultural environments</li>
+                            <li>Developed research methodologies combining anthropological fieldwork with digital documentation systems</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Education</h2>
+                    <div class="education-item">
+                        <div class="degree">Bachelor of Arts (BA): Anthropology & Archaeology</div>
+                        <div class="school">University of South Africa (UNISA)</div>
+                        <div class="specialization">Specializations: Ancient Near Eastern Culture, Biblical Archaeology, Ancient History</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="section">
+                    <h2 class="section-title">Core Competencies</h2>
+                    <ul class="competency-list">
+                        <li>Theological & Historical Research</li>
+                        <li>Ancient Near Eastern Culture</li>
+                        <li>Biblical History & Archaeology</li>
+                        <li>AI Content Optimisation</li>
+                        <li>Advanced Prompt Engineering</li>
+                        <li>Semantic SEO Strategy</li>
+                        <li>Technical SEO Audits</li>
+                        <li>Content Strategy & Planning</li>
+                        <li>Audience Engagement</li>
+                        <li>Cross-Cultural Communication</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Technical Skills</h2>
+
+                    <div class="skill-category">
+                        <div class="skill-name">
+                            <span>SEO & Analytics</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-name">
+                            <span>WordPress CMS</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-name">
+                            <span>AI Tools (ChatGPT/Gemini)</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-name">
+                            <span>Google Analytics & GSC</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-name">
+                            <span>Ahrefs / Semrush</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-name">
+                            <span>Technical SEO</span>
+                            <span>87%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 87%"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="highlight-box">
+                    <div class="highlight-title">Unique Value Proposition</div>
+                    <div class="highlight-text">
+                        Rare combination of theological depth, archaeological expertise, and technical SEO mastery—ideal for creating authoritative Christian content that ranks.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
